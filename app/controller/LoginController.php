@@ -2,10 +2,14 @@
 
 require_once '../models/ConexionModel.php';
 require_once 'JugadorController.php';
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 class LoginController
 {
+
+    public function __construct() {}
     public function login(String $nombre, String $contraIngresada): void
     {
         if (isset($nombre, $contraIngresada)) {
@@ -39,4 +43,8 @@ class LoginController
             echo "Por favor, complete todos los campos.";
         }
     }
+
+    public function registro(){
+        require_once("../views/jugador/registrar.php");
+    } 
 }
