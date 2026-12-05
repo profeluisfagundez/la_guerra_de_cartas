@@ -4,6 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 $login = new LoginController();
+$jugadorController = new JugadorController();
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $type = $_POST['type'];
     if ($type === 'login') {
@@ -15,6 +16,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $login->registro();
     }
     if ($type === 'registrarse') {
+        $nombre = $_POST['name'];
+        $contra = $_POST['password'];
+        $jugadorController->crearJugador($nombre, $contra);
+        header("Location: ../views/bienvenida.php");
+        exit();
     } else {
         echo "Tipo de operación no válido";
     }

@@ -45,6 +45,6 @@ class LoginController
     }
 
     public function registro(){
-        require_once("../views/jugador/registrar.php");
+        require_once("../views/jugador/registrar.html");
     } 
 }
