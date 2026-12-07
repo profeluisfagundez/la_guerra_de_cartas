@@ -19,8 +19,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $nombre = $_POST['name'];
         $contra = $_POST['password'];
         $jugadorController->crearJugador($nombre, $contra);
-        header("Location: ../views/bienvenida.php");
+        $login->volver();
         exit();
+    } 
+    if ($type === 'inicio') {
+        $login->volver(); 
     } else {
         echo "Tipo de operación no válido";
     }

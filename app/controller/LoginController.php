@@ -45,6 +45,12 @@ class LoginController
     }
 
     public function registro(){
-        require_once("../views/jugador/registrar.html");
+        require_once("../views/jugador/registrar.php");
+        exit();
+    } 
+
+    public function volver(){
+        header("Location: ../../public/index.html");
+        exit();
     } 
 }

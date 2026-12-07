@@ -1,6 +1,7 @@
 <?php
-session_start();
-
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 // Verificar si el usuario está autenticado
 if (!isset($_SESSION['IDUsuario'])) {
     header("Location: ../../../public/index.html");

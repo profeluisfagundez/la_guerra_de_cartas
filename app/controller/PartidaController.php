@@ -2,7 +2,8 @@
 require_once('../../models/JugadorModel.php');
 require_once('../../models/CartaModel.php');
 
-class PartidaController {
+class PartidaController
+{
     private JugadorModel $jugadorHumano;
     private JugadorModel $jugadorPC;
     private int $manosGanadasHumano;
@@ -12,8 +13,11 @@ class PartidaController {
     private ?CartaModel $cartaHumanoActual;  // Con esta variable imprimimos en el tablero
     private ?CartaModel $cartaPCActual;      // Con esta variable imprimimos en el tablero
 
-    public function __construct() {
-        session_start();
+    public function __construct()
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
         if (!isset($_SESSION['jugadorHumano'])) {
             $this->jugadorHumano = new JugadorModel('Jugador Humano', 3);
             $this->jugadorPC = new JugadorModel('PC', 3);
@@ -35,7 +39,8 @@ class PartidaController {
         $this->cartaPCActual = null;      // Inicialización
     }
 
-    public function batallar(): string {
+    public function batallar(): string
+    {
         $resultado = '';
 
         // Obtener cartas aleatorias de cada jugador
@@ -89,7 +94,8 @@ class PartidaController {
     }
 
     // Método para verificar el estado del juego (si hay ganador)
-    public function verificarEstadoJuego(): ?string {
+    public function verificarEstadoJuego(): ?string
+    {
         if ($this->jugadorHumano->getVidas() <= 0) {
             return $this->jugadorPC->getNombre();
         } elseif ($this->jugadorPC->getVidas() <= 0) {
@@ -99,7 +105,8 @@ class PartidaController {
     }
 
     // Método para contar las cartas restantes de cada jugador
-    public function contarCartasRestantes(): array {
+    public function contarCartasRestantes(): array
+    {
         return [
             'contadorHumano' => $this->jugadorHumano->getMazo()->contarCartasMazo(),
             'contadorPC' => $this->jugadorPC->getMazo()->contarCartasMazo()
@@ -107,16 +114,19 @@ class PartidaController {
     }
 
     // Métodos para obtener las cartas actuales
-    public function getCartaHumanoActual(): ?CartaModel {
+    public function getCartaHumanoActual(): ?CartaModel
+    {
         return $this->cartaHumanoActual;
     }
 
-    public function getCartaPCActual(): ?CartaModel {
+    public function getCartaPCActual(): ?CartaModel
+    {
         return $this->cartaPCActual;
     }
 
     // Obtener los jugadores
-    public function getJugadores(): array {
+    public function getJugadores(): array
+    {
         return [$this->jugadorHumano, $this->jugadorPC];
     }
 }

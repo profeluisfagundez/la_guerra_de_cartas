@@ -16,20 +16,23 @@
             <form action="../../app/controller/FrontController.php" method="post">
                 <div class="mb-3">
                     <label class="form-label" for="name">Ingrese su nombre</label>
-                    <input class="form-control type="text" name="name" id="name" required>
+                    <input class="form-control" type="text" name="name" id="name" required>
                 </div>
                 <div class="mb-3">
                     <label class="form-label" for="password">Ingrese su contraseña</label>
-                    <input class="form-control type="password" name="password" id="password" required>
+                    <input class="form-control" type="password" name="password" id="password" required>
                 </div>
                 <div class="d-grid">
                     <input type="hidden" name="type" value="registrarse">
                     <button type="submit" class="btn btn-secondary">Registrarse</button>
                 </div>
-                 <div class="d-grid">
-                    <button class="btn" type="button">Inicio</button>
-                </div>
             </form>
+            <div class="d-grid">
+                <form action="../../app/controller/FrontController.php" method="post">
+                    <input type="hidden" name="type" value="inicio">
+                    <button class="btn" type="button">Inicio</button>
+                </form>
+            </div>
         </div>
     </div>
     </div>
