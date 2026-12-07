@@ -51,8 +51,8 @@ if (!isset($_SESSION['IDUsuario'])) {
             ?>
         </div>
         <div class="d-flex gap-3">
-            <a href="juego/tablero.php" class="btn btn-success btn-lg">Comenzar Partida</a>
-            <a href="verEstadisticas.php" class="btn btn-info btn-lg">Ver Estadísticas</a>
+            <a href="../juego/tablero.php" class="btn btn-success btn-lg">Comenzar Partida</a>
+            <a href="estadisticasJugador.php" class="btn btn-info btn-lg">Ver Estadísticas</a>
         </div>
     </div>
 

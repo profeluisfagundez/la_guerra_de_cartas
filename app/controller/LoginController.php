@@ -30,7 +30,7 @@ class LoginController
                     // Almacenar el ID de usuario en la sesión
                     $_SESSION['IDUsuario'] = $idUsuario;
                     $_SESSION['Nombre'] = $nombre;
-                    header("Location: ../views/bienvenida.php");
+                    header("Location: ../views/jugador/dashboardJugador.php");
                     exit();
                 } else {
                     echo "Contraseña incorrecta.";
@@ -45,7 +45,7 @@ class LoginController
     }
 
     public function registro(){
-        require_once("../views/jugador/registrar.php");
+        require_once("../views/jugador/registrarJugador.php");
         exit();
     } 
 

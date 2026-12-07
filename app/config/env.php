@@ -2,7 +2,7 @@
 
 trait EnvLoader {
 
-    public function cargarEnv($archivo) {
+    public function cargarEnv(string $archivo): void{
 
         if (!file_exists($archivo)) {
             throw new Exception("No se encontró el archivo .env");
